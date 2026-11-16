@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <defs><clipPath id="escudo"><path d="M48 6c12 9 23 12 36 13v24c0 22-12 35-36 47C24 78 12 65 12 43V19c13-1 24-4 36-13z"/></clipPath></defs>
+  <path d="M48 6c12 9 23 12 36 13v24c0 22-12 35-36 47C24 78 12 65 12 43V19c13-1 24-4 36-13z" fill="#F7F7F6"/>
+  <path d="M32 7h32v86H32z" fill="#17191C" clip-path="url(#escudo)"/>
+  <path d="M48 6c12 9 23 12 36 13v24c0 22-12 35-36 47C24 78 12 65 12 43V19c13-1 24-4 36-13z" fill="none" stroke="#11261E" stroke-opacity=".65" stroke-width="2"/>
+  <path d="M48 13c10 7 19 10 29 12v18c0 18-9 29-29 40-20-11-29-22-29-40V25c10-2 19-5 29-12z" fill="none" stroke="#B91226" stroke-opacity=".95" stroke-width="2"/>
+  <circle cx="48" cy="46" r="17" fill="#FFF" stroke="#11261E" stroke-width="2"/>
+  <path d="m48 39 7 5-3 8h-8l-3-8zM46 29l-5 7-8-1 7-5zm4 0 6 7 7-1-7-5zM31 45l6 4-1 8-5-7zm34 0-6 4 1 8 5-7zM45 62l3-5 3 5z" fill="#142822"/>
+</svg>

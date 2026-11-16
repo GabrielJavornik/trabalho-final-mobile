@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+.vs/
+.local/
+tmp/
+*.user
+*.suo
+*.apk
+*.aab
+*.zip

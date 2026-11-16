@@ -1,0 +1,26 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:CampeonatoFutebol.Views"
+             x:Class="CampeonatoFutebol.Views.InicioPage"
+             x:DataType="views:InicioPage" Title="Início">
+    <ContentPage.Resources>
+        <ResourceDictionary Source="Componentes/Estilos.xaml" />
+    </ContentPage.Resources>
+    <ScrollView>
+        <VerticalStackLayout Padding="18,24" Spacing="18" MaximumWidthRequest="680" HorizontalOptions="Center">
+            <Border Padding="22,24" StrokeThickness="0" StrokeShape="RoundRectangle 24" BackgroundColor="{StaticResource VerdeEscuro}">
+                <VerticalStackLayout Spacing="12">
+                    <Image Source="escudo_padrao.png" WidthRequest="70" HeightRequest="68"
+                           HorizontalOptions="Start" SemanticProperties.Description="Escudo de futebol" />
+                    <Label Text="Organizador de Campeonatos de Futebol" TextColor="White" FontSize="32"
+                           FontAttributes="Bold" LineBreakMode="WordWrap" />
+                    <Label Text="Cadastre equipes, agende partidas e acompanhe a classificação." TextColor="#E0EFE7"
+                           FontSize="16" LineBreakMode="WordWrap" />
+                    <Button Text="Ver campeonatos" Margin="0,12,0,0"
+                            Style="{StaticResource Primario}" BackgroundColor="{StaticResource Destaque}"
+                            TextColor="{StaticResource VerdeEscuro}" Command="{Binding AbrirCampeonatos}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

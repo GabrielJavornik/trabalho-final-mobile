@@ -1,0 +1,61 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CampeonatoFutebol.ViewModels"
+             x:Class="CampeonatoFutebol.Views.PartidasPage"
+             x:DataType="vm:PartidasViewModel" Title="Partidas">
+    <ContentPage.Resources>
+        <ResourceDictionary Source="Componentes/Estilos.xaml" />
+    </ContentPage.Resources>
+    <Grid Padding="16" MaximumWidthRequest="760" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="10">
+        <Button Text="Nova partida" Command="{Binding Nova}" Style="{StaticResource Primario}" />
+        <Border Grid.Row="1" Style="{StaticResource Cartao}" Padding="10,0">
+            <Entry Text="{Binding Consulta}" Placeholder="Buscar por equipe"
+                   SemanticProperties.Description="Buscar partidas pelo nome de uma equipe" ReturnType="Search" />
+        </Border>
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto,Auto" HorizontalOptions="Center" ColumnSpacing="4"
+              RadioButtonGroup.GroupName="FiltroPartidas" RadioButtonGroup.SelectedValue="{Binding Filtro}">
+            <RadioButton Content="Todas" Value="todas" />
+            <RadioButton Grid.Column="1" Content="Agendadas" Value="agendadas" />
+            <RadioButton Grid.Column="2" Content="Finalizadas" Value="finalizadas" />
+        </Grid>
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Itens}" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="Nenhuma partida encontrada." HorizontalOptions="Center" VerticalOptions="Start"
+                       Style="{StaticResource Auxiliar}" Margin="0,24" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:PartidaItem">
+                    <Border Style="{StaticResource Cartao}" Margin="0,0,0,9">
+                        <VerticalStackLayout Spacing="9">
+                            <Border BackgroundColor="{StaticResource VerdeClaro}" Padding="8,4"
+                                    StrokeThickness="0" StrokeShape="RoundRectangle 10" HorizontalOptions="Start">
+                                <Label Text="{Binding Situacao}" Style="{StaticResource Selo}" />
+                            </Border>
+                            <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="7">
+                                <VerticalStackLayout Spacing="4">
+                                    <Image Source="{Binding Mandante, Converter={StaticResource EscudoDaEquipe}}"
+                                           HeightRequest="34" WidthRequest="34" Aspect="AspectFit" />
+                                    <Label Text="{Binding Mandante.Nome}" HorizontalTextAlignment="Center"
+                                           MaxLines="2" LineBreakMode="TailTruncation" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="{Binding Placar}" FontAttributes="Bold" FontSize="19"
+                                       MaximumWidthRequest="132" HorizontalTextAlignment="Center" />
+                                <VerticalStackLayout Grid.Column="2" Spacing="4">
+                                    <Image Source="{Binding Visitante, Converter={StaticResource EscudoDaEquipe}}"
+                                           HeightRequest="34" WidthRequest="34" Aspect="AspectFit" />
+                                    <Label Text="{Binding Visitante.Nome}" HorizontalTextAlignment="Center"
+                                           MaxLines="2" LineBreakMode="TailTruncation" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                            </Grid>
+                            <Label Text="{Binding DataLocal}" Style="{StaticResource Auxiliar}" HorizontalTextAlignment="Center" />
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="7">
+                                <Button Text="Editar" Command="{Binding Editar}" Style="{StaticResource Secundario}" />
+                                <Button Grid.Column="1" Text="Excluir" Command="{Binding Excluir}" Style="{StaticResource Excluir}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

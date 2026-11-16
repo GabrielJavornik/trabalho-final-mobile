@@ -1,0 +1,19 @@
+<FlyoutPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            x:Class="CampeonatoFutebol.Views.AppFlyoutPage"
+            FlyoutLayoutBehavior="Popover">
+    <FlyoutPage.Flyout>
+        <ContentPage Title="Menu" BackgroundColor="#0D3B32">
+            <ContentPage.Resources>
+                <ResourceDictionary Source="Componentes/Estilos.xaml" />
+            </ContentPage.Resources>
+            <VerticalStackLayout Padding="24,32,24,24" Spacing="16">
+                <Image Source="escudo_padrao.png" WidthRequest="54" HeightRequest="52" HorizontalOptions="Start" />
+                <Label Text="Organizador de&#10;Campeonatos" FontSize="23" FontAttributes="Bold" TextColor="White" />
+                <BoxView HeightRequest="1" Color="#538472" Margin="0,6,0,8" />
+                <Button Text="Início" Style="{StaticResource Secundario}" Clicked="AoAbrirInicio" />
+                <Button Text="Campeonatos" Style="{StaticResource Secundario}" Clicked="AoAbrirCampeonatos" />
+            </VerticalStackLayout>
+        </ContentPage>
+    </FlyoutPage.Flyout>
+</FlyoutPage>

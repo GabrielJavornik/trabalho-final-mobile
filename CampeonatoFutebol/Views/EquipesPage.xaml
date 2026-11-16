@@ -1,0 +1,37 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CampeonatoFutebol.ViewModels"
+             x:Class="CampeonatoFutebol.Views.EquipesPage"
+             x:DataType="vm:EquipesViewModel" Title="Equipes">
+    <ContentPage.Resources>
+        <ResourceDictionary Source="Componentes/Estilos.xaml" />
+    </ContentPage.Resources>
+    <Grid Padding="16" MaximumWidthRequest="760" RowDefinitions="Auto,Auto,*" RowSpacing="12">
+        <Button Text="Nova equipe" Command="{Binding Nova}" Style="{StaticResource Primario}" />
+        <Border Grid.Row="1" Style="{StaticResource Cartao}" Padding="10,0">
+            <Entry Text="{Binding Consulta}" Placeholder="Buscar equipe"
+                   SemanticProperties.Description="Buscar equipe por nome" ReturnType="Search" />
+        </Border>
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Itens}" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="Nenhuma equipe encontrada." HorizontalOptions="Center" VerticalOptions="Start"
+                       Style="{StaticResource Auxiliar}" Margin="0,24" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:EquipeItem">
+                    <Border Style="{StaticResource Cartao}" Margin="0,0,0,9">
+                        <Grid RowDefinitions="Auto,Auto" RowSpacing="8" ColumnDefinitions="45,*" ColumnSpacing="10">
+                            <Image WidthRequest="42" HeightRequest="42" Aspect="AspectFit"
+                                   Source="{Binding Dados, Converter={StaticResource EscudoDaEquipe}}" />
+                            <Label Grid.Column="1" Text="{Binding Dados.Nome}" Style="{StaticResource Subtitulo}" />
+                            <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="*,*" ColumnSpacing="7">
+                                <Button Text="Editar" Command="{Binding Editar}" Style="{StaticResource Secundario}" />
+                                <Button Grid.Column="1" Text="Excluir" Command="{Binding Excluir}" Style="{StaticResource Excluir}" />
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

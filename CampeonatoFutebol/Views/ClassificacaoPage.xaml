@@ -1,0 +1,57 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CampeonatoFutebol.ViewModels"
+             xmlns:model="clr-namespace:CampeonatoFutebol.Core.Models;assembly=CampeonatoFutebol.Core"
+             x:Class="CampeonatoFutebol.Views.ClassificacaoPage"
+             x:DataType="vm:ClassificacaoViewModel" Title="Classificação">
+    <ContentPage.Resources>
+        <ResourceDictionary Source="Componentes/Estilos.xaml" />
+    </ContentPage.Resources>
+    <Grid Padding="12,16" MaximumWidthRequest="880" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="8">
+        <Label Text="Apenas partidas finalizadas contam para a classificação." Style="{StaticResource Auxiliar}" />
+        <Grid Grid.Row="1" ColumnDefinitions="22,*,24,22,22,22,24,24,24,28"
+              BackgroundColor="{StaticResource VerdeEscuro}" HeightRequest="39">
+            <Label Text="#" Style="{StaticResource CelulaTitulo}" />
+            <Label Grid.Column="1" Text="Equipe" Style="{StaticResource CelulaTitulo}" HorizontalTextAlignment="Start" Margin="4,0,0,0" />
+            <Label Grid.Column="2" Text="J" Style="{StaticResource CelulaTitulo}" SemanticProperties.Description="Jogos" />
+            <Label Grid.Column="3" Text="V" Style="{StaticResource CelulaTitulo}" SemanticProperties.Description="Vitórias" />
+            <Label Grid.Column="4" Text="E" Style="{StaticResource CelulaTitulo}" SemanticProperties.Description="Empates" />
+            <Label Grid.Column="5" Text="D" Style="{StaticResource CelulaTitulo}" SemanticProperties.Description="Derrotas" />
+            <Label Grid.Column="6" Text="GM" Style="{StaticResource CelulaTitulo}" SemanticProperties.Description="Gols marcados" />
+            <Label Grid.Column="7" Text="GS" Style="{StaticResource CelulaTitulo}" SemanticProperties.Description="Gols sofridos" />
+            <Label Grid.Column="8" Text="SG" Style="{StaticResource CelulaTitulo}" SemanticProperties.Description="Saldo de gols" />
+            <Label Grid.Column="9" Text="Pts" Style="{StaticResource CelulaTitulo}" SemanticProperties.Description="Pontos" />
+        </Grid>
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Linhas}" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="Cadastre equipes para ver a classificação." HorizontalOptions="Center" VerticalOptions="Start"
+                       Style="{StaticResource Auxiliar}" Margin="0,24" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:LinhaClassificacao">
+                    <Grid ColumnDefinitions="22,*,24,22,22,22,24,24,24,28" BackgroundColor="White"
+                          MinimumHeightRequest="52" Margin="0,0,0,1">
+                        <Label Text="{Binding Posicao}" Style="{StaticResource Celula}" FontAttributes="Bold" />
+                        <Grid Grid.Column="1" ColumnDefinitions="19,*" ColumnSpacing="3" Padding="3,3,2,3">
+                            <Image Source="{Binding Equipe, Converter={StaticResource EscudoDaEquipe}}"
+                                   HeightRequest="17" WidthRequest="17" Aspect="AspectFit" />
+                            <Label Grid.Column="1" Text="{Binding Equipe.Nome}" FontSize="12" FontAttributes="Bold"
+                                   MaxLines="3" LineBreakMode="TailTruncation" />
+                        </Grid>
+                        <Label Grid.Column="2" Text="{Binding Jogos}" Style="{StaticResource Celula}" />
+                        <Label Grid.Column="3" Text="{Binding Vitorias}" Style="{StaticResource Celula}" />
+                        <Label Grid.Column="4" Text="{Binding Empates}" Style="{StaticResource Celula}" />
+                        <Label Grid.Column="5" Text="{Binding Derrotas}" Style="{StaticResource Celula}" />
+                        <Label Grid.Column="6" Text="{Binding GolsMarcados}" Style="{StaticResource Celula}" />
+                        <Label Grid.Column="7" Text="{Binding GolsSofridos}" Style="{StaticResource Celula}" />
+                        <Label Grid.Column="8" Text="{Binding SaldoGols}" Style="{StaticResource Celula}" />
+                        <Label Grid.Column="9" Text="{Binding Pontos}" Style="{StaticResource Celula}"
+                               FontAttributes="Bold" BackgroundColor="{StaticResource VerdeClaro}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label Grid.Row="3" Text="J jogos · V vitórias · E empates · D derrotas&#10;GM gols marcados · GS gols sofridos · SG saldo de gols · Pts pontos"
+               Style="{StaticResource Auxiliar}" FontSize="11" />
+    </Grid>
+</ContentPage>

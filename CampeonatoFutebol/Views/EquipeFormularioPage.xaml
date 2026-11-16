@@ -1,0 +1,47 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CampeonatoFutebol.ViewModels"
+             x:Class="CampeonatoFutebol.Views.EquipeFormularioPage"
+             x:DataType="vm:EquipeFormularioViewModel" Title="{Binding Titulo}" SafeAreaEdges="All">
+    <ContentPage.Resources>
+        <ResourceDictionary Source="Componentes/Estilos.xaml" />
+    </ContentPage.Resources>
+    <Grid RowDefinitions="Auto,*">
+        <Grid BackgroundColor="{StaticResource VerdeEscuro}" Padding="18,20">
+            <Label Text="{Binding Titulo}" Style="{StaticResource Titulo}" TextColor="White"
+                   MaximumWidthRequest="564" HorizontalOptions="Fill" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="16" Padding="16,20" MaximumWidthRequest="600">
+                <Border Style="{StaticResource Cartao}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Nome da equipe" Style="{StaticResource Rotulo}" />
+                        <Entry Text="{Binding Nome}" MaxLength="100" Placeholder="Ex.: Aurora FC"
+                               SemanticProperties.Description="Nome da equipe" />
+                        <Label Text="Escudo" Style="{StaticResource Rotulo}" />
+                        <Grid ColumnDefinitions="68,*" ColumnSpacing="12">
+                            <Image Source="{Binding ImagemEscudo}" WidthRequest="60" HeightRequest="60" Aspect="AspectFit"
+                                   SemanticProperties.Description="Prévia do escudo" />
+                            <Picker Grid.Column="1" ItemsSource="{Binding Escudos}" IsVisible="{Binding UsaModelo}"
+                                    ItemDisplayBinding="{Binding Nome, x:DataType=vm:OpcaoEscudo}"
+                                    SelectedItem="{Binding Escudo}" Title="Escolha um modelo"
+                                    SemanticProperties.Description="Modelo de escudo da equipe" />
+                            <Label Grid.Column="1" Text="Imagem personalizada" IsVisible="{Binding Personalizado}"
+                                   Style="{StaticResource Auxiliar}" />
+                        </Grid>
+                        <Label Text="PNG ou JPEG de até 2 MB e 2048 pixels por lado."
+                               Style="{StaticResource Auxiliar}" />
+                        <Button Text="{Binding RotuloEscolherImagem}" Command="{Binding EscolherImagem}"
+                                Style="{StaticResource Secundario}" />
+                        <Button Text="Usar escudo padrão" Command="{Binding UsarEscudoPadrao}"
+                                IsVisible="{Binding PodeRestaurar}" Style="{StaticResource Secundario}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Text="Cancelar" Command="{Binding Cancelar}" Style="{StaticResource Secundario}" />
+                    <Button Grid.Column="1" Text="Salvar" Command="{Binding Salvar}" Style="{StaticResource Primario}" />
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

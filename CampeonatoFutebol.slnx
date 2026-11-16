@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CampeonatoFutebol/CampeonatoFutebol.csproj" DefaultStartup="true" />
+  <Project Path="CampeonatoFutebol.Core/CampeonatoFutebol.Core.csproj" />
+  <Project Path="CampeonatoFutebol.Verificacao/CampeonatoFutebol.Verificacao.csproj" />
+</Solution>

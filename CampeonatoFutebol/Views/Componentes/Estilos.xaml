@@ -1,0 +1,129 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:ui="clr-namespace:CampeonatoFutebol.UI">
+    <ui:EscudoDaEquipeConverter x:Key="EscudoDaEquipe" />
+    <Color x:Key="Fundo">#EFF4F0</Color>
+    <Color x:Key="Papel">#FFFFFF</Color>
+    <Color x:Key="VerdeEscuro">#0D3B32</Color>
+    <Color x:Key="Verde">#16704B</Color>
+    <Color x:Key="VerdeClaro">#DFEEE4</Color>
+    <Color x:Key="Texto">#132B22</Color>
+    <Color x:Key="TextoSuave">#496153</Color>
+    <Color x:Key="Linha">#C9DAD0</Color>
+    <Color x:Key="Destaque">#F3CB74</Color>
+    <Color x:Key="Erro">#9F3541</Color>
+
+    <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+        <Setter Property="BackgroundColor" Value="{StaticResource Fundo}" />
+    </Style>
+    <Style TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{StaticResource Texto}" />
+        <Setter Property="VerticalTextAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="Titulo" TargetType="Label">
+        <Setter Property="FontSize" Value="26" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+    <Style x:Key="Subtitulo" TargetType="Label">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+    <Style x:Key="Auxiliar" TargetType="Label">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextColor" Value="{StaticResource TextoSuave}" />
+    </Style>
+    <Style x:Key="Rotulo" TargetType="Label">
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style x:Key="Selo" TargetType="Label">
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="TextColor" Value="{StaticResource VerdeEscuro}" />
+    </Style>
+    <Style x:Key="Celula" TargetType="Label">
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="LineBreakMode" Value="CharacterWrap" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontAutoScalingEnabled" Value="False" />
+    </Style>
+    <Style x:Key="CelulaTitulo" TargetType="Label" BasedOn="{StaticResource Celula}">
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+    <Style TargetType="Entry">
+        <Setter Property="TextColor" Value="{StaticResource Texto}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource TextoSuave}" />
+        <Setter Property="MinimumHeightRequest" Value="46" />
+        <Setter Property="BackgroundColor" Value="{StaticResource Papel}" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+    <Style TargetType="Editor">
+        <Setter Property="TextColor" Value="{StaticResource Texto}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource TextoSuave}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource Papel}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="MinimumHeightRequest" Value="84" />
+    </Style>
+    <Style TargetType="Picker">
+        <Setter Property="TextColor" Value="{StaticResource Texto}" />
+        <Setter Property="TitleColor" Value="{StaticResource TextoSuave}" />
+        <Setter Property="BackgroundColor" Value="White" />
+        <Setter Property="MinimumHeightRequest" Value="46" />
+    </Style>
+    <Style TargetType="DatePicker">
+        <Setter Property="TextColor" Value="{StaticResource Texto}" />
+        <Setter Property="BackgroundColor" Value="White" />
+        <Setter Property="MinimumHeightRequest" Value="46" />
+    </Style>
+    <Style TargetType="TimePicker">
+        <Setter Property="TextColor" Value="{StaticResource Texto}" />
+        <Setter Property="BackgroundColor" Value="White" />
+        <Setter Property="MinimumHeightRequest" Value="46" />
+    </Style>
+    <Style TargetType="CheckBox">
+        <Setter Property="Color" Value="{StaticResource Verde}" />
+        <Setter Property="MinimumHeightRequest" Value="44" />
+    </Style>
+    <Style TargetType="RadioButton">
+        <Setter Property="TextColor" Value="{StaticResource Texto}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="MinimumHeightRequest" Value="40" />
+    </Style>
+    <Style TargetType="Button" x:Key="Primario">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="BackgroundColor" Value="{StaticResource Verde}" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="MinimumHeightRequest" Value="44" />
+        <Setter Property="Padding" Value="12,8" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup Name="CommonStates">
+                    <VisualState Name="Normal" />
+                    <VisualState Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.55" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+    <Style x:Key="Secundario" TargetType="Button" BasedOn="{StaticResource Primario}">
+        <Setter Property="BackgroundColor" Value="{StaticResource VerdeClaro}" />
+        <Setter Property="TextColor" Value="{StaticResource VerdeEscuro}" />
+    </Style>
+    <Style x:Key="Excluir" TargetType="Button" BasedOn="{StaticResource Primario}">
+        <Setter Property="BackgroundColor" Value="#FBEAEC" />
+        <Setter Property="TextColor" Value="{StaticResource Erro}" />
+    </Style>
+    <Style x:Key="Cartao" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource Papel}" />
+        <Setter Property="Stroke" Value="{StaticResource Linha}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="Padding" Value="14" />
+    </Style>
+</ResourceDictionary>

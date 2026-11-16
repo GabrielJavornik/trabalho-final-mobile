@@ -1,0 +1,66 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CampeonatoFutebol.ViewModels"
+             xmlns:model="clr-namespace:CampeonatoFutebol.Core.Models;assembly=CampeonatoFutebol.Core"
+             x:Class="CampeonatoFutebol.Views.PartidaFormularioPage"
+             x:DataType="vm:PartidaFormularioViewModel" Title="{Binding Titulo}" SafeAreaEdges="All">
+    <ContentPage.Resources>
+        <ResourceDictionary Source="Componentes/Estilos.xaml" />
+    </ContentPage.Resources>
+    <Grid RowDefinitions="Auto,*">
+        <Grid BackgroundColor="{StaticResource VerdeEscuro}" Padding="18,20">
+            <Label Text="{Binding Titulo}" Style="{StaticResource Titulo}" TextColor="White"
+                   MaximumWidthRequest="564" HorizontalOptions="Fill" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="16" Padding="16,20" MaximumWidthRequest="600">
+                <Border Style="{StaticResource Cartao}">
+                    <VerticalStackLayout Spacing="9">
+                        <Label Text="Mandante" Style="{StaticResource Rotulo}" />
+                        <Picker ItemsSource="{Binding Equipes}" ItemDisplayBinding="{Binding Nome, x:DataType=model:Equipe}"
+                                SelectedItem="{Binding Mandante}" Title="Selecione o mandante"
+                                SemanticProperties.Description="Equipe mandante" />
+                        <Label Text="Visitante" Style="{StaticResource Rotulo}" />
+                        <Picker ItemsSource="{Binding Equipes}" ItemDisplayBinding="{Binding Nome, x:DataType=model:Equipe}"
+                                SelectedItem="{Binding Visitante}" Title="Selecione o visitante"
+                                SemanticProperties.Description="Equipe visitante" />
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10">
+                            <Label Text="Data" Style="{StaticResource Rotulo}" />
+                            <Label Grid.Column="1" Text="Horário" Style="{StaticResource Rotulo}" />
+                            <DatePicker Grid.Row="1" Date="{Binding Data}" Format="dd/MM/yyyy"
+                                        SemanticProperties.Description="Data da partida" />
+                            <TimePicker Grid.Row="1" Grid.Column="1" Time="{Binding Horario}" Format="HH:mm"
+                                        SemanticProperties.Description="Horário da partida" />
+                        </Grid>
+                        <Label Text="Local da partida" Style="{StaticResource Rotulo}" />
+                        <Entry Text="{Binding Local}" MaxLength="150" Placeholder="Ex.: Campo Municipal"
+                               SemanticProperties.Description="Local da partida" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Style="{StaticResource Cartao}">
+                    <VerticalStackLayout Spacing="4">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                            <CheckBox IsChecked="{Binding Finalizada}" SemanticProperties.Description="Partida finalizada" />
+                            <Label Grid.Column="1" Text="Partida finalizada" />
+                        </Grid>
+                        <Label Text="Marque ao lançar o resultado. Partidas agendadas ficam sem placar."
+                               Style="{StaticResource Auxiliar}" Margin="0,0,0,4" />
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10"
+                              IsVisible="{Binding Finalizada}">
+                            <Label Text="Gols do mandante" Style="{StaticResource Rotulo}" />
+                            <Label Grid.Column="1" Text="Gols do visitante" Style="{StaticResource Rotulo}" />
+                            <Entry Grid.Row="1" Text="{Binding GolsMandante}" Keyboard="Numeric" Placeholder="0"
+                                   SemanticProperties.Description="Gols do mandante" />
+                            <Entry Grid.Row="1" Grid.Column="1" Text="{Binding GolsVisitante}" Keyboard="Numeric"
+                                   Placeholder="0" SemanticProperties.Description="Gols do visitante" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Text="Cancelar" Command="{Binding Cancelar}" Style="{StaticResource Secundario}" />
+                    <Button Grid.Column="1" Text="Salvar" Command="{Binding Salvar}" Style="{StaticResource Primario}" />
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
