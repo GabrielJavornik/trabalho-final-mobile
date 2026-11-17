@@ -12,6 +12,7 @@ public abstract class FormularioViewModel : TelaViewModel
 {
     private readonly Page pagina;
     private readonly Func<string, Task> aoSalvar;
+    private string? erroDeValidacao;
 
     protected FormularioViewModel(Page pagina, Func<string, Task> aoSalvar, bool editando) : base(pagina)
     {
@@ -26,10 +27,23 @@ public abstract class FormularioViewModel : TelaViewModel
     public ICommand Salvar { get; }
     public ICommand Cancelar { get; }
 
+    public string? ErroDeValidacao
+    {
+        get => erroDeValidacao;
+        protected set
+        {
+            if (Alterar(ref erroDeValidacao, value))
+                Notificar(nameof(TemErroDeValidacao));
+        }
+    }
+
+    public bool TemErroDeValidacao => ErroDeValidacao is not null;
+
     protected abstract Task<string?> GravarAsync();
 
     private async Task SalvarAsync()
     {
+        ErroDeValidacao = null;
         var mensagem = await GravarAsync();
         if (mensagem is null)
             return;
@@ -61,9 +75,16 @@ public sealed class CampeonatoFormularioViewModel : FormularioViewModel
 
     protected override async Task<string?> GravarAsync()
     {
+        var nome = Nome?.Trim();
+        if (string.IsNullOrEmpty(nome))
+        {
+            ErroDeValidacao = "Informe o nome do campeonato.";
+            return null;
+        }
+
         await repositorio.SalvarCampeonatoAsync(new Campeonato
         {
-            Id = id, Nome = Nome, Descricao = Descricao, Ativo = Ativo
+            Id = id, Nome = nome, Descricao = Descricao, Ativo = Ativo
         });
         return "Campeonato salvo.";
     }
@@ -168,9 +189,16 @@ public sealed class EquipeFormularioViewModel : FormularioViewModel
 
     protected override async Task<string?> GravarAsync()
     {
+        var nome = Nome?.Trim();
+        if (string.IsNullOrEmpty(nome))
+        {
+            ErroDeValidacao = "Informe o nome da equipe.";
+            return null;
+        }
+
         await repositorio.SalvarEquipeAsync(new Equipe
         {
-            Id = id, CampeonatoId = campeonatoId, Nome = Nome, Escudo = Escudo.Arquivo,
+            Id = id, CampeonatoId = campeonatoId, Nome = nome, Escudo = Escudo.Arquivo,
             EscudoPersonalizado = escudoPersonalizado
         });
         return "Equipe salva.";
@@ -222,19 +250,26 @@ public sealed class PartidaFormularioViewModel : FormularioViewModel
     {
         if (Mandante is null || Visitante is null)
         {
-            await AvisarAsync("Selecione a equipe mandante e a equipe visitante.");
+            ErroDeValidacao = "Selecione a equipe mandante e a equipe visitante.";
             return null;
         }
 
         if (Mandante.Id == Visitante.Id)
         {
-            await AvisarAsync("Escolha duas equipes diferentes para a partida.");
+            ErroDeValidacao = "Escolha duas equipes diferentes para a partida.";
             return null;
         }
 
         if (Data is not DateTime data || Horario is not TimeSpan horario)
         {
-            await AvisarAsync("Informe a data e o horário da partida.");
+            ErroDeValidacao = "Informe a data e o horário da partida.";
+            return null;
+        }
+
+        var local = Local?.Trim();
+        if (string.IsNullOrEmpty(local))
+        {
+            ErroDeValidacao = "Informe o local da partida.";
             return null;
         }
 
@@ -244,7 +279,7 @@ public sealed class PartidaFormularioViewModel : FormularioViewModel
         {
             if (!LerGols(GolsMandante, out int primeiro) || !LerGols(GolsVisitante, out int segundo))
             {
-                await AvisarAsync("Informe um número inteiro maior ou igual a zero para cada equipe.");
+                ErroDeValidacao = "Informe um número inteiro maior ou igual a zero para cada equipe.";
                 return null;
             }
 
@@ -259,7 +294,7 @@ public sealed class PartidaFormularioViewModel : FormularioViewModel
             MandanteId = Mandante.Id,
             VisitanteId = Visitante.Id,
             DataHora = data.Date.Add(horario),
-            Local = Local,
+            Local = local,
             GolsMandante = golsMandante,
             GolsVisitante = golsVisitante,
             Finalizada = Finalizada

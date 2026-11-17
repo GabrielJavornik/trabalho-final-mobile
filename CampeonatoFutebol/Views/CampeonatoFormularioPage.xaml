@@ -27,6 +27,8 @@
                         </Grid>
                     </VerticalStackLayout>
                 </Border>
+                <Label Text="{Binding ErroDeValidacao}" IsVisible="{Binding TemErroDeValidacao}"
+                       Style="{StaticResource ErroDeFormulario}" />
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
                     <Button Text="Cancelar" Command="{Binding Cancelar}" Style="{StaticResource Secundario}" />
                     <Button Grid.Column="1" Text="Salvar" Command="{Binding Salvar}" Style="{StaticResource Primario}" />

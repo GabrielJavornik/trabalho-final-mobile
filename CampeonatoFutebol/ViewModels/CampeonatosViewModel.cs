@@ -104,7 +104,14 @@ public sealed class CampeonatosViewModel : TelaViewModel
 
     private async Task AdicionarAsync()
     {
-        await repositorio.SalvarCampeonatoAsync(new Campeonato { Nome = NomeNovo ?? "" });
+        var nome = NomeNovo?.Trim();
+        if (string.IsNullOrEmpty(nome))
+        {
+            await AvisarAsync("Informe o nome do campeonato.");
+            return;
+        }
+
+        await repositorio.SalvarCampeonatoAsync(new Campeonato { Nome = nome });
         NomeNovo = "";
         Consulta = "";
         await LerAsync();

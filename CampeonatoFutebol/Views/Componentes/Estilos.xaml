@@ -37,6 +37,10 @@
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="FontSize" Value="13" />
     </Style>
+    <Style x:Key="ErroDeFormulario" TargetType="Label">
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{StaticResource Erro}" />
+    </Style>
     <Style x:Key="Selo" TargetType="Label">
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="FontSize" Value="11" />
