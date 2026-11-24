@@ -56,7 +56,7 @@ A tabela inclui todas as equipes e contabiliza apenas partidas finalizadas. A vi
 
 No emulador Pixel 7 com Android API 36, foram verificados o CRUD de campeonatos, equipes e partidas, as buscas, os filtros e a navegação. No cenário de teste, a classificação mostrou três pontos para a vitória por 2 a 1 e um ponto para cada equipe após as correções para 1 a 1 e 0 a 0. O placar persistiu depois de fechar e reabrir o app. Voltar a partida para agendada e excluir um resultado recalculou a classificação. Cancelar a exclusão preservou o resultado.
 
-Os testes da atualização no emulador confirmaram a remoção do torneio de exemplo legado, a validação do nome, o cadastro direto de campeonato ativo, a persistência após reabrir e as opções de cancelar ou confirmar a exclusão. A atualização compilou para Android e Windows. A abertura da janela do Windows x64 foi verificada na rodada anterior. O [relatório em PDF](output/pdf/Relatorio-CampeonatoFutebol.pdf) documenta as telas e os resultados.
+Os testes da atualização no emulador confirmaram a remoção do torneio de exemplo legado, a validação do nome, o cadastro direto de campeonato ativo, a persistência após reabrir e as opções de cancelar ou confirmar a exclusão. A atualização compilou para Android e Windows. A abertura da janela do Windows x64 foi verificada na rodada anterior.
 
 A atualização dos escudos compilou para Android e Windows. Os testes no Android cobriram a escolha do modelo Bahia, o cancelamento do seletor, a importação de PNG, a prévia, a persistência sem o arquivo original e a volta ao escudo padrão. A migração foi conferida diretamente no SQLite. A importação de JPEG e o seletor no Windows ficaram pendentes de teste manual.
 
@@ -66,4 +66,4 @@ A atualização dos escudos compilou para Android e Windows. Os testes no Androi
 2. Toque em **Abrir** e cadastre duas equipes. Escolha um modelo do catálogo em uma equipe e importe uma imagem na outra. Agende uma partida com placar em branco e mostre a busca e os filtros da aba **Partidas**.
 3. Finalize a partida em **2 a 1**, confira os **3 pontos** do vencedor em **Classificação** e corrija o resultado para **1 a 1**. As equipes ficam com **1 ponto** cada.
 4. Ajuste o placar para **0 a 0** e confira que é um resultado válido. Volte a partida para agendada e veja a pontuação voltar a zero. Finalize de novo, cancele uma exclusão e confirme outra. Confira que o resultado desaparece da tabela só depois da confirmação.
-5. Feche e reabra o app para confirmar a persistência. Mostre o relatório com as capturas e os resultados registrados na seção de verificações.
+5. Feche e reabra o app para confirmar a persistência.
