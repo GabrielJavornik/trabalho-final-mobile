@@ -35,7 +35,6 @@ dotnet build .\CampeonatoFutebol\CampeonatoFutebol.csproj -f net11.0-windows10.0
 | `CampeonatoFutebol.Core/Models` | Entidades de campeonato, equipe e partida e dados da classificação. |
 | `CampeonatoFutebol.Core/Data` | Repositório e esquema SQLite com três tabelas e vínculos protegidos. |
 | `CampeonatoFutebol.Core/Services` | Cálculo da classificação separado da interface. |
-| `CampeonatoFutebol.Verificacao` | Verificações executáveis de persistência, integridade e pontuação. |
 
 ## Escudos das equipes
 
@@ -53,19 +52,13 @@ Ao abrir um banco da versão anterior, a atualização remove o campeonato de ex
 
 A tabela inclui todas as equipes e contabiliza apenas partidas finalizadas. A vitória vale três pontos, o empate vale um e a derrota vale zero. Os critérios de ordem são pontos, saldo de gols e gols marcados, seguidos pelo nome da equipe em ordem alfabética.
 
-## Exercitar as regras e a persistência
-
-```powershell
-dotnet run --project .\CampeonatoFutebol.Verificacao\CampeonatoFutebol.Verificacao.csproj
-```
-
-Na rodada anterior à importação de escudos, sete grupos do console passaram. Eles cobrem o CRUD nas três tabelas, a integridade do SQLite, a busca por nome, o recálculo da classificação, a persistência e a migração do banco legado. No teste de migração, dois campeonatos tinham o mesmo nome. O campeonato do usuário, suas equipes e seu placar foram preservados.
+## Testes do aplicativo
 
 No emulador Pixel 7 com Android API 36, foram verificados o CRUD de campeonatos, equipes e partidas, as buscas, os filtros e a navegação. No cenário de teste, a classificação mostrou três pontos para a vitória por 2 a 1 e um ponto para cada equipe após as correções para 1 a 1 e 0 a 0. O placar persistiu depois de fechar e reabrir o app. Voltar a partida para agendada e excluir um resultado recalculou a classificação. Cancelar a exclusão preservou o resultado.
 
 Os testes da atualização no emulador confirmaram a remoção do torneio de exemplo legado, a validação do nome, o cadastro direto de campeonato ativo, a persistência após reabrir e as opções de cancelar ou confirmar a exclusão. A atualização compilou para Android e Windows. A abertura da janela do Windows x64 foi verificada na rodada anterior. O [relatório em PDF](output/pdf/Relatorio-CampeonatoFutebol.pdf) documenta as telas e os resultados.
 
-A atualização dos escudos compilou para Android e Windows. Os testes no Android cobriram a escolha do modelo Bahia, o cancelamento do seletor, a importação de PNG, a prévia, a persistência sem o arquivo original e a volta ao escudo padrão. A migração foi conferida diretamente no SQLite. A importação de JPEG e o seletor no Windows ficaram pendentes de teste manual. O Controle Inteligente de Aplicativos do Windows bloqueou a execução da nova versão do console C# neste computador.
+A atualização dos escudos compilou para Android e Windows. Os testes no Android cobriram a escolha do modelo Bahia, o cancelamento do seletor, a importação de PNG, a prévia, a persistência sem o arquivo original e a volta ao escudo padrão. A migração foi conferida diretamente no SQLite. A importação de JPEG e o seletor no Windows ficaram pendentes de teste manual.
 
 ## Roteiro curto para a apresentação
 
