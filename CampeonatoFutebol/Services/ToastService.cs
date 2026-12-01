@@ -2,6 +2,10 @@ using CampeonatoFutebol.UI;
 
 namespace CampeonatoFutebol.Services;
 
+/// <summary>
+/// Mostra avisos breves. No Android usa o Toast nativo; no Windows, que não tem equivalente,
+/// sobrepõe uma barra temporária na parte de baixo da tela visível.
+/// </summary>
 public sealed class ToastService : IToastService
 {
     public Task ShowAsync(Page page, string message)
@@ -27,6 +31,7 @@ public sealed class ToastService : IToastService
         _ => page
     };
 
+    // Envolve o conteúdo da página em um Grid (uma única vez) para sobrepor o aviso; um aviso novo substitui o anterior.
     private static async void MostrarBarra(ContentPage page, View current, string message)
     {
         const string id = "toast-acoes";

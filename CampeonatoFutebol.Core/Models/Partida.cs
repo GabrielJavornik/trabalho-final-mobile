@@ -2,6 +2,7 @@ using SQLite;
 
 namespace CampeonatoFutebol.Core.Models;
 
+/// <summary>Partida entre duas equipes do mesmo campeonato.</summary>
 [Table("Partidas")]
 public sealed class Partida
 {
@@ -13,6 +14,7 @@ public sealed class Partida
     public int VisitanteId { get; set; }
     public DateTime DataHora { get; set; } = DateTime.Now;
     public string Local { get; set; } = "";
+    // Os gols só são preenchidos quando a partida está finalizada.
     public int? GolsMandante { get; set; }
     public int? GolsVisitante { get; set; }
     public bool Finalizada { get; set; }

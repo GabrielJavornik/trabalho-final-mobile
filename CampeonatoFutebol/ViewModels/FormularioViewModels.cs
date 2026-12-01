@@ -8,6 +8,10 @@ using CampeonatoFutebol.UI;
 
 namespace CampeonatoFutebol.ViewModels;
 
+/// <summary>
+/// Base dos formulários modais. <see cref="GravarAsync"/> devolve a mensagem de sucesso
+/// ou null quando a validação falha, mantendo o formulário aberto.
+/// </summary>
 public abstract class FormularioViewModel : TelaViewModel
 {
     private readonly Page pagina;
@@ -108,6 +112,8 @@ public sealed class EquipeFormularioViewModel : FormularioViewModel
         id = item?.Id ?? 0;
         Nome = item?.Nome ?? "";
         Escudos = [.. EscudosBrasileirao.Opcoes];
+
+        // Escudos azul e vermelho saíram do catálogo, mas continuam disponíveis para equipes que já os usam.
         var legado = item?.Escudo switch
         {
             "escudo_azul.png" => new OpcaoEscudo("Azul (escudo anterior)", "escudo_azul.png"),
@@ -161,7 +167,7 @@ public sealed class EquipeFormularioViewModel : FormularioViewModel
         }
         catch (OperationCanceledException)
         {
-            // Fechar o seletor preserva a imagem anterior.
+            // Fechar o seletor sem escolher arquivo mantém a imagem anterior.
         }
         catch (Exception erro) when (erro is not RegraNegocioException)
         {
@@ -302,6 +308,7 @@ public sealed class PartidaFormularioViewModel : FormularioViewModel
         return Finalizada ? "Resultado salvo." : "Partida agendada.";
     }
 
+    // Aceita apenas dígitos: sem sinal, separador de milhar ou casas decimais.
     private static bool LerGols(string? texto, out int gols) =>
         int.TryParse(texto?.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out gols);
 }

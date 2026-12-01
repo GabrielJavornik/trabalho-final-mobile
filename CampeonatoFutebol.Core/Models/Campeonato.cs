@@ -2,6 +2,7 @@ using SQLite;
 
 namespace CampeonatoFutebol.Core.Models;
 
+/// <summary>Campeonato de pontos corridos.</summary>
 [Table("Campeonatos")]
 public sealed class Campeonato
 {

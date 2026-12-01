@@ -1,5 +1,6 @@
 namespace CampeonatoFutebol.Core.Models;
 
+/// <summary>Uma linha da tabela de classificação. Vitória vale 3 pontos e empate vale 1.</summary>
 public sealed record LinhaClassificacao(
     int Posicao,
     Equipe Equipe,

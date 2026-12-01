@@ -4,6 +4,10 @@ using SQLite;
 
 namespace CampeonatoFutebol.Core.Data;
 
+/// <summary>
+/// Acesso ao banco SQLite do aplicativo. Valida as regras de negócio antes de gravar
+/// e executa uma operação por vez, cada uma em sua própria conexão.
+/// </summary>
 public sealed class CampeonatoRepositorio(string caminhoBanco)
 {
     private readonly string _caminhoBanco = Path.GetFullPath(caminhoBanco);
@@ -20,6 +24,7 @@ public sealed class CampeonatoRepositorio(string caminhoBanco)
     public Task<List<Partida>> ListarPartidasAsync(int campeonatoId) =>
         ExecutarAsync(banco => LerPartidas(banco, campeonatoId));
 
+    // Lê equipes e partidas na mesma transação para que as duas listas fiquem consistentes entre si.
     public Task<(List<Equipe> Equipes, List<Partida> Partidas)> CarregarDadosCampeonatoAsync(int campeonatoId) =>
         ExecutarAsync(banco =>
         {
@@ -58,6 +63,8 @@ public sealed class CampeonatoRepositorio(string caminhoBanco)
         banco.RunInTransaction(() =>
         {
             ExigirCampeonato(banco, item.CampeonatoId);
+
+            // Uma equipe com partidas não pode trocar de campeonato, senão as partidas ficariam inconsistentes.
             var anterior = item.Id == 0 ? null : banco.Find<Equipe>(item.Id);
             if (anterior is not null && anterior.CampeonatoId != item.CampeonatoId &&
                 EquipeTemPartida(banco, item.Id))
@@ -85,10 +92,11 @@ public sealed class CampeonatoRepositorio(string caminhoBanco)
         if (item.Finalizada)
         {
             if (item.GolsMandante is not >= 0 || item.GolsVisitante is not >= 0)
-                throw new RegraNegocioException("Informe um número inteiro a partir de zero para cada equipe.");
+                throw new RegraNegocioException("Informe um número inteiro maior ou igual a zero para cada equipe.");
         }
         else
         {
+            // Partida agendada não tem placar.
             item.GolsMandante = null;
             item.GolsVisitante = null;
         }
@@ -140,6 +148,7 @@ public sealed class CampeonatoRepositorio(string caminhoBanco)
             throw new RegraNegocioException("Esta partida não existe mais.");
     });
 
+    // Serializa o acesso ao banco com um semáforo e executa a operação fora da thread da interface.
     private Task ExecutarAsync(Action<SQLiteConnection> operacao) => ExecutarAsync<object?>(banco =>
     {
         operacao(banco);
@@ -160,8 +169,10 @@ public sealed class CampeonatoRepositorio(string caminhoBanco)
                     BusyTimeout = TimeSpan.FromSeconds(5)
                 };
 
-                // SQLite aplica esta configuração a cada conexão, não ao arquivo.
+                // O SQLite aplica esta configuração por conexão, não ao arquivo, por isso ela é repetida aqui.
                 banco.Execute("PRAGMA foreign_keys = ON");
+
+                // Cria ou migra o esquema apenas na primeira operação desta instância.
                 if (!_esquemaPronto)
                 {
                     EsquemaBanco.Inicializar(banco);
@@ -177,6 +188,7 @@ public sealed class CampeonatoRepositorio(string caminhoBanco)
         }
     }
 
+    // Devolve o texto sem espaços nas pontas ou lança a mensagem quando ele está vazio.
     private static string Preencher(string? texto, string mensagem)
     {
         if (string.IsNullOrWhiteSpace(texto))
@@ -185,6 +197,7 @@ public sealed class CampeonatoRepositorio(string caminhoBanco)
         return texto.Trim();
     }
 
+    // Id 0 indica registro novo; caso contrário, atualiza e avisa se o registro foi excluído nesse meio-tempo.
     private static void Gravar(SQLiteConnection banco, object item, int id, string mensagem)
     {
         if (id == 0)
@@ -207,9 +220,7 @@ public sealed class CampeonatoRepositorio(string caminhoBanco)
         banco.Table<Partida>().Where(item => item.CampeonatoId == campeonatoId)
             .OrderBy(item => item.DataHora).ThenBy(item => item.Id).ToList();
 
-    private static bool EquipeTemPartida(SQLiteConnection banco, int equipeId)
-    {
-        return banco.Table<Partida>()
+    private static bool EquipeTemPartida(SQLiteConnection banco, int equipeId) =>
+        banco.Table<Partida>()
             .Where(item => item.MandanteId == equipeId || item.VisitanteId == equipeId).Count() != 0;
-    }
 }

@@ -32,7 +32,10 @@ public sealed class EquipesViewModel : TelaViewModel
         set
         {
             if (Alterar(ref consulta, value))
+            {
                 Filtrar();
+                Notificar(nameof(MensagemVazia));
+            }
         }
     }
 
@@ -47,6 +50,9 @@ public sealed class EquipesViewModel : TelaViewModel
     }
 
     public bool Vazio => Itens.Count == 0;
+    public string MensagemVazia => string.IsNullOrWhiteSpace(Consulta)
+        ? "Nenhuma equipe cadastrada."
+        : "Nenhuma equipe encontrada.";
     public ICommand Nova { get; }
 
     public Task CarregarAsync() => ExecutarAsync(LerAsync);
@@ -78,6 +84,7 @@ public sealed class EquipesViewModel : TelaViewModel
             return;
 
         await repositorio.ExcluirEquipeAsync(item.Id);
+        // LerAsync em vez de CarregarAsync: o comando já está em execução e CarregarAsync seria ignorado.
         await LerAsync();
         await toast.ShowAsync(pagina, "Equipe excluída.");
     }

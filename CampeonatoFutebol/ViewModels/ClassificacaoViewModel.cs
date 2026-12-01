@@ -4,7 +4,8 @@ using CampeonatoFutebol.Core.Services;
 
 namespace CampeonatoFutebol.ViewModels;
 
-public sealed class ClassificacaoViewModel(Page pagina, int campeonatoId, CampeonatoRepositorio repositorio) : TelaViewModel(pagina)
+public sealed class ClassificacaoViewModel(Page pagina, int campeonatoId, CampeonatoRepositorio repositorio)
+    : TelaViewModel(pagina)
 {
     private IReadOnlyList<LinhaClassificacao> linhas = [];
 

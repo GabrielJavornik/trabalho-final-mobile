@@ -98,6 +98,7 @@ public sealed class CampeonatosViewModel : TelaViewModel
             return;
 
         await repositorio.ExcluirCampeonatoAsync(item.Id);
+        // LerAsync em vez de CarregarAsync: o comando já está em execução e CarregarAsync seria ignorado.
         await LerAsync();
         await toast.ShowAsync(pagina, "Campeonato excluído.");
     }

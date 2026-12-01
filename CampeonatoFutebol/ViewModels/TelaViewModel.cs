@@ -6,6 +6,10 @@ using CampeonatoFutebol.Core.Services;
 
 namespace CampeonatoFutebol.ViewModels;
 
+/// <summary>
+/// Base das ViewModels: notificação de propriedades e execução de comandos com
+/// indicador de ocupado e tratamento de erros.
+/// </summary>
 public abstract class TelaViewModel : INotifyPropertyChanged
 {
     private readonly Page pagina;
@@ -21,6 +25,7 @@ public abstract class TelaViewModel : INotifyPropertyChanged
         private set => Alterar(ref ocupado, value);
     }
 
+    // Atualiza o campo e notifica a interface só quando o valor mudou.
     protected bool Alterar<T>(ref T campo, T valor, [CallerMemberName] string nome = "")
     {
         if (EqualityComparer<T>.Default.Equals(campo, valor))
@@ -38,6 +43,8 @@ public abstract class TelaViewModel : INotifyPropertyChanged
 
     protected Task AvisarAsync(string mensagem) => pagina.DisplayAlertAsync("Atenção", mensagem, "OK");
 
+    // Ignora novos toques enquanto uma ação está em andamento. Erros de regra de negócio
+    // são mostrados ao usuário; os demais vão para o log com uma mensagem genérica.
     protected async Task ExecutarAsync(Func<Task> acao)
     {
         if (Ocupado)

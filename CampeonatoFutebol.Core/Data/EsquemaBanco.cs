@@ -3,11 +3,15 @@ using SQLite;
 
 namespace CampeonatoFutebol.Core.Data;
 
+/// <summary>
+/// Cria e migra o esquema do banco. A versão fica gravada em <c>PRAGMA user_version</c>:
+/// 0 = banco novo ou legado, 1 = tabelas criadas, 2 = suporte a escudo personalizado.
+/// </summary>
 internal static class EsquemaBanco
 {
     public static void Inicializar(SQLiteConnection banco)
     {
-        // Adquire a reserva de escrita antes de consultar a versão, inclusive entre instâncias do app.
+        // Reserva a escrita antes de ler a versão, para que duas instâncias do app não migrem ao mesmo tempo.
         banco.Execute("BEGIN IMMEDIATE");
         try
         {
@@ -84,6 +88,7 @@ internal static class EsquemaBanco
         banco.Execute("CREATE INDEX IF NOT EXISTS IX_Partidas_Visitante ON Partidas (VisitanteId, CampeonatoId)");
     }
 
+    // Versões antigas criavam um campeonato de exemplo marcado na coluna Demonstracao; ele e seus vínculos são removidos.
     private static void RemoverDemonstracaoLegada(SQLiteConnection banco)
     {
         if (!ColunaExiste(banco, "Campeonatos", "Demonstracao"))
@@ -108,6 +113,7 @@ internal static class EsquemaBanco
                 """);
         }
 
+        // O modelo "Dourado" deixou de existir; as equipes que o usavam passam para o escudo padrão.
         banco.Execute("UPDATE Equipes SET Escudo = ? WHERE Escudo = ?", Equipe.EscudoPadrao, "escudo_dourado.png");
     }
 

@@ -14,7 +14,7 @@
         </Border>
         <CollectionView Grid.Row="2" ItemsSource="{Binding Itens}" SelectionMode="None">
             <CollectionView.EmptyView>
-                <Label Text="Nenhuma equipe encontrada." HorizontalOptions="Center" VerticalOptions="Start"
+                <Label Text="{Binding MensagemVazia}" HorizontalOptions="Center" VerticalOptions="Start"
                        Style="{StaticResource Auxiliar}" Margin="0,24" />
             </CollectionView.EmptyView>
             <CollectionView.ItemTemplate>

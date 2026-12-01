@@ -5,7 +5,7 @@ namespace CampeonatoFutebol.UI;
 
 public static class EscudosBrasileirao
 {
-    // Modelos genéricos nas cores dos clubes da Série A de 2026.
+    // Modelos genéricos nas cores dos clubes da Série A de 2026 (não são os escudos oficiais).
     public static IReadOnlyList<OpcaoEscudo> Opcoes { get; } = Array.AsReadOnly<OpcaoEscudo>(
     [
         new("Verde (padrão)", Equipe.EscudoPadrao),

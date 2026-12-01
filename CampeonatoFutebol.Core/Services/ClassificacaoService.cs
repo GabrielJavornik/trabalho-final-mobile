@@ -2,6 +2,10 @@ using CampeonatoFutebol.Core.Models;
 
 namespace CampeonatoFutebol.Core.Services;
 
+/// <summary>
+/// Calcula a classificação a partir das partidas finalizadas. Critérios de desempate:
+/// pontos, saldo de gols, gols marcados e nome da equipe.
+/// </summary>
 public static class ClassificacaoService
 {
     public static IReadOnlyList<LinhaClassificacao> Calcular(
@@ -11,6 +15,7 @@ public static class ClassificacaoService
 
         foreach (var partida in partidas)
         {
+            // Ignora partidas agendadas e dados inconsistentes em vez de interromper o cálculo.
             if (!partida.Finalizada || partida.MandanteId == partida.VisitanteId ||
                 partida.GolsMandante is not (int golsMandante and >= 0) ||
                 partida.GolsVisitante is not (int golsVisitante and >= 0) ||

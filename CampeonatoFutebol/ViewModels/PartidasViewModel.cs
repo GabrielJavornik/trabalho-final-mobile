@@ -59,12 +59,17 @@ public sealed class PartidasViewModel : TelaViewModel
     }
 
     public bool Vazio => Itens.Count == 0;
+    public string MensagemVazia => partidas.Count == 0
+        ? "Nenhuma partida cadastrada."
+        : "Nenhuma partida encontrada.";
     public ICommand Nova { get; }
+
     public Task CarregarAsync() => ExecutarAsync(LerAsync);
 
     private async Task LerAsync()
     {
         var (equipes, dados) = await repositorio.CarregarDadosCampeonatoAsync(campeonatoId);
+        // As chaves estrangeiras garantem que mandante e visitante existem na lista de equipes.
         var porId = equipes.ToDictionary(e => e.Id);
         partidas = dados.Select(p =>
         {
@@ -85,8 +90,10 @@ public sealed class PartidasViewModel : TelaViewModel
             _ => partidas
         };
 
+        // A busca encontra a partida pelo nome de qualquer uma das duas equipes.
         Itens = porSituacao.Where(p => Busca.PorNome(p.Mandante.Nome, Consulta) ||
                                        Busca.PorNome(p.Visitante.Nome, Consulta)).ToArray();
+        Notificar(nameof(MensagemVazia));
     }
 
     private async Task AbrirFormularioAsync(Partida? item)
@@ -115,6 +122,7 @@ public sealed class PartidasViewModel : TelaViewModel
             return;
 
         await repositorio.ExcluirPartidaAsync(item.Id);
+        // LerAsync em vez de CarregarAsync: o comando já está em execução e CarregarAsync seria ignorado.
         await LerAsync();
         await toast.ShowAsync(pagina, "Partida excluída.");
     }

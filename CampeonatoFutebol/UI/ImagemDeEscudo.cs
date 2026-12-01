@@ -5,6 +5,7 @@ using Microsoft.Maui.Storage;
 
 namespace CampeonatoFutebol.UI;
 
+/// <summary>Seleção, validação e exibição das imagens de escudo importadas pelo usuário.</summary>
 internal static class ImagemDeEscudo
 {
     internal const int LimitePixelsPorLado = 2048;
@@ -16,6 +17,7 @@ internal static class ImagemDeEscudo
             [DevicePlatform.WinUI] = new[] { ".png", ".jpg", ".jpeg" }
         });
 
+    // Bytes de início e fim dos formatos aceitos, usados para recusar arquivos truncados ou com extensão trocada.
     private static ReadOnlySpan<byte> AssinaturaPng => [137, 80, 78, 71, 13, 10, 26, 10];
     private static ReadOnlySpan<byte> FimPng => [0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130];
     private static ReadOnlySpan<byte> AssinaturaJpeg => [255, 216, 255];
@@ -37,6 +39,7 @@ internal static class ImagemDeEscudo
         if (arquivo is null)
             return null;
 
+        // Lê em blocos para interromper cedo arquivos acima do limite, sem carregá-los inteiros na memória.
         await using var origem = await arquivo.OpenReadAsync();
         using var destino = new MemoryStream();
         byte[] bloco = new byte[16_384];
@@ -61,6 +64,7 @@ internal static class ImagemDeEscudo
         (imagem.StartsWith(AssinaturaPng) && imagem.EndsWith(FimPng)) ||
         (imagem.StartsWith(AssinaturaJpeg) && imagem.EndsWith(FimJpeg));
 
+// Decodifica a imagem com a API nativa de cada plataforma para garantir que ela pode ser exibida.
 #if ANDROID
     private static Task ValidarImagemAsync(byte[] imagem) => Task.Run(() =>
     {
